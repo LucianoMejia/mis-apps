@@ -1,6 +1,6 @@
 # Mis apps
 
-Hub de las apps web gratuitas de José Luciano Mejía: **Mi Pizarra**, **Mi QR**, **Mi Horario** y **Estática desde Cero**.
+Hub de las apps web de José Luciano Mejía: **Whupie**, **Mi Pizarra**, **Mi Horario**, **Mi QR**, **Estática desde Cero**, **Mi Matriz**, **Mi Cultivo**, **Mis cuentas** y **Mis pendientes**.
 
 👉 https://lucianomejia.github.io/mis-apps/
 

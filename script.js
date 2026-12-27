@@ -2,6 +2,13 @@
    Para agregar una app nueva, suma un objeto a APPS (arriba sale primero). */
 const APPS = [
   {
+    id: 'whupie', name: 'Whupie', cat: 'negocios', icon: 'icons/whupie.png',
+    url: 'https://whupie.net',
+    desc: 'Reservas, fila en vivo y caja para barberías, salones y spas.',
+    features: ['Reserva tu cita', 'Haz fila desde el celular', 'Fila en vivo', 'Caja del negocio'],
+    badge: 'Para negocios', installable: false
+  },
+  {
     id: 'mi-pizarra', name: 'Mi Pizarra', cat: 'clases', icon: 'icons/mi-pizarra.svg',
     url: 'https://lucianomejia.github.io/mi-pizarra/', repo: 'https://github.com/LucianoMejia/mi-pizarra',
     desc: 'Pizarra digital para clases, tutorías e ideas.',
@@ -28,6 +35,34 @@ const APPS = [
     desc: 'Ruta de aprendizaje de estática, paso a paso.',
     features: ['10 módulos', 'Ejemplos resueltos', 'Preguntas por módulo', 'Guarda tu avance'],
     installable: false
+  },
+  {
+    id: 'mi-matriz', name: 'Mi Matriz', cat: 'estudio', icon: 'icons/mi-matriz.svg',
+    url: 'https://lucianomejia.github.io/mi-matriz/', repo: 'https://github.com/LucianoMejia/mi-matriz',
+    desc: 'Calculadora de matrices en un lienzo, paso a paso.',
+    features: ['Fracciones exactas', 'Determinante e inversa', 'Gauss-Jordan y sistemas', 'Gráficas 2D y 3D'],
+    installable: true
+  },
+  {
+    id: 'mi-cultivo', name: 'Mi Cultivo', cat: 'agro', icon: 'icons/mi-cultivo.svg',
+    url: 'https://lucianomejia.github.io/mi-cultivo/', repo: 'https://github.com/LucianoMejia/mi-cultivo',
+    desc: 'Mira el vigor de tu lote con imágenes de satélite. Prototipo.',
+    features: ['NDVI y zonas atípicas', 'Clima y riego', 'Fotos de dron', 'Estimación de cosecha'],
+    installable: true
+  },
+  {
+    id: 'mis-cuentas', name: 'Mis cuentas', cat: 'utilidades', icon: 'icons/mis-cuentas.svg',
+    url: 'https://lucianomejia.github.io/mis-cuentas/', repo: 'https://github.com/LucianoMejia/mis-cuentas',
+    desc: 'Tus ingresos y gastos, claros y seguros.',
+    features: ['Anota por voz', 'Presupuesto del mes', 'Créditos y cuotas', 'Exporta a CSV'],
+    badge: 'Acceso con cuenta', installable: true
+  },
+  {
+    id: 'mis-pendientes', name: 'Mis pendientes', cat: 'utilidades', icon: 'icons/mis-pendientes.svg',
+    url: 'https://lucianomejia.github.io/mis-pendientes/', repo: 'https://github.com/LucianoMejia/mis-pendientes',
+    desc: 'Tareas y recordatorios que insisten hasta que los hagas.',
+    features: ['Anota como hablas', 'Avisos a la hora', 'Tareas que se repiten', 'Listas con colores'],
+    badge: 'Acceso con cuenta', installable: true
   }
 ];
 
@@ -85,7 +120,7 @@ function card(app, i) {
   app.features.forEach(f => ul.appendChild(el('li', null, f)));
 
   const badges = el('div', 'badges');
-  badges.appendChild(el('span', 'badge', 'Gratis'));
+  badges.appendChild(el('span', 'badge', app.badge || 'Gratis'));
   if (app.installable) { const b = el('span', 'badge'); b.append(svgIcon('install'), document.createTextNode('Se instala como app')); badges.appendChild(b); }
 
   const actions = el('div', 'actions');
@@ -94,9 +129,12 @@ function card(app, i) {
   const sh = el('button', 'btn ghost'); sh.type = 'button'; sh.setAttribute('aria-label', 'Compartir ' + app.name);
   sh.append(svgIcon('share'), document.createTextNode('Compartir'));
   sh.addEventListener('click', () => share(app.name, app.desc, app.url));
-  const code = el('a', 'btn icon-only'); code.href = app.repo; code.target = '_blank'; code.rel = 'noopener';
-  code.setAttribute('aria-label', 'Código de ' + app.name + ' en GitHub'); code.appendChild(svgIcon('code'));
-  actions.append(open, sh, code);
+  actions.append(open, sh);
+  if (app.repo) {
+    const code = el('a', 'btn icon-only'); code.href = app.repo; code.target = '_blank'; code.rel = 'noopener';
+    code.setAttribute('aria-label', 'Código de ' + app.name + ' en GitHub'); code.appendChild(svgIcon('code'));
+    actions.appendChild(code);
+  }
 
   c.append(head, badges, ul, actions);
   return c;
@@ -136,5 +174,5 @@ window.addEventListener('DOMContentLoaded', () => {
   render();
   initFilters();
   initTheme();
-  $('shareHub').addEventListener('click', () => share('Mis apps', 'Apps web gratis de José Luciano Mejía', 'https://lucianomejia.github.io/mis-apps/'));
+  $('shareHub').addEventListener('click', () => share('Mis apps', 'Las apps web de José Luciano Mejía', 'https://lucianomejia.github.io/mis-apps/'));
 });
